@@ -1,0 +1,16 @@
+import { useEffect, useState } from 'react';
+
+export function useTheme() {
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    const saved = localStorage.getItem('roulette_theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    localStorage.setItem('roulette_theme', theme);
+  }, [theme]);
+
+  return { theme, toggle: () => setTheme(t => (t === 'dark' ? 'light' : 'dark')) };
+}
